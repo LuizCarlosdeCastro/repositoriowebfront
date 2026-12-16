@@ -1,4 +1,4 @@
-export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
+export const API_URL = (import.meta.env.VITE_API_URL || 'https://repositoriowebback.onrender.com').replace(/\/+$/, '');
 
 export async function api(caminho, metodo = 'GET', corpo) {
   let resposta;
