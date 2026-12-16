@@ -1,106 +1,95 @@
 /* paleta escolhida para o projeto */
 :root {
-  --color-white: #FFFFFF;      
-  --color-bg-light: #F4F7F8;    
-  --color-border: #D6E2E6;      
-  --color-primary: #58B7B0;   
-  --color-text-dark: #20343A;   
+  --color-white: #FFFFFF;
+  --color-bg-light: #F4F7F8;
+  --color-border: #D6E2E6;
+  --color-primary: #58B7B0;
+  --color-text-dark: #20343A;
+  --bs-border-radius: 10px;
+}
+body { font-family: Inter, system-ui, sans-serif; background: var(--color-bg-light); color: var(--color-text-dark); }
+h1, h2.h5, .marca { font-family: "Slabo 13px", serif; }
+.text-primary { color: var(--color-primary) !important; }
+.border-primary { border-color: var(--color-primary) !important; }
+.btn { border-radius: 10px; font-weight: 600; }
+.btn-primary { background: var(--color-primary) !important; border-color: var(--color-primary) !important; color: var(--color-text-dark) !important; }
+.card { border: 1px solid var(--color-border) !important; border-radius: 14px; box-shadow: none !important; }
+.form-control, .form-select { border-color: var(--color-border); border-radius: 10px; }
+.form-control:focus, .form-select:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px #58B7B040; }
+
+.marca { font-size: 1.6rem; color: var(--color-text-dark); display: inline-flex; align-items: center; gap: .5rem; }
+.marca-cruz { background: var(--color-primary); border-radius: 8px; width: 2rem; height: 2rem; display: grid; place-items: center; font: 700 1.5rem Inter, sans-serif; }
+
+.farmacia { display: flex; min-height: 100vh; }
+.lateral { width: 220px; background: var(--color-text-dark); padding: 1.25rem; flex-shrink: 0; }
+.lateral .marca { color: var(--color-white); }
+.lateral nav { display: flex; flex-direction: column; gap: .25rem; margin-top: 1.5rem; }
+.lateral nav a { color: var(--color-border); text-decoration: none; padding: .6rem .8rem; border-radius: 10px; }
+.lateral nav a.active { background: var(--color-primary); color: var(--color-text-dark); font-weight: 700; }
+.conteudo { flex: 1; min-width: 0; }
+.barra, .topo-loja { background: var(--color-white); border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: .75rem 1.5rem; position: sticky; top: 0; z-index: 20; }
+.topo-loja nav { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.topo-loja nav a { color: var(--color-text-dark); text-decoration: none; }
+.topo-loja nav a.active { border-bottom: 3px solid var(--color-primary); font-weight: 700; }
+
+.sino { background: none; border: 0; font-size: 1.3rem; position: relative; }
+.contador, .contador-fixo { background: #e74c3c; color: #fff; border-radius: 99px; font-size: .7rem; font-weight: 700; padding: 0 .4rem; }
+.contador { position: absolute; top: 0; right: -4px; }
+.contador-fixo { background: var(--color-text-dark); }
+.avisos { position: absolute; right: 0; width: min(320px, 80vw); max-height: 360px; overflow: auto; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 8px 24px #20343a26; }
+.avisos button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--color-border); padding: .7rem 1rem; }
+.avisos button.nova { background: #e5f4f3; font-weight: 700; }
+.avisos small { display: block; font-weight: 400; color: #60757c; }
+
+.vitrine { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
+.produto { overflow: hidden; }
+.produto-img { height: 110px; background: #e5f4f3; display: grid; place-items: center; }
+.pilula { width: 70px; height: 28px; border-radius: 99px; background: linear-gradient(90deg, var(--color-primary) 50%, var(--color-white) 50%); border: 2px solid var(--color-text-dark); transform: rotate(-30deg); }
+.preco { font-size: 1.35rem; font-weight: 700; }
+
+.entrada { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.entrada-capa { background: var(--color-primary); padding: 3rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+.entrada-capa h1 { font-size: 2.8rem; }
+.entrada-capa a { color: var(--color-text-dark); }
+.entrada-capa .marca-cruz { background: var(--color-white); }
+.entrada-form { display: grid; place-content: center; padding: 2rem; grid-template-columns: minmax(0, 460px); }
+.entrada-form .col-md-4 { width: 100%; }
+
+.table-custom thead th { background: var(--color-primary); color: var(--color-text-dark); }
+.badge-ativo { background: var(--color-primary); color: var(--color-text-dark); }
+.badge-pendente { background: #f39c12; color: #20343A; }
+.badge-inativo { background: #c0392b; color: #fff; }
+.receita-previa { max-height: 220px; object-fit: contain; }
+.visor { position: fixed; inset: 0; background: #20343ae6; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; }
+.visor img { max-width: 100%; max-height: 80vh; }
+picture { display: block; margin: 1rem auto; }
+picture img { width: 100%; }
+
+@media (max-width: 800px) {
+  .farmacia { flex-direction: column; }
+  .lateral { width: 100%; }
+  .lateral nav { flex-direction: row; flex-wrap: wrap; margin-top: .75rem; }
+  .entrada { grid-template-columns: 1fr; }
 }
 
-/* sobrescrevendo a cor primaria do bootstrap com a minha*/
-.text-primary {
-  color: var(--color-primary) !important;
-}
+.produto-img img { width: 100%; height: 100%; object-fit: contain; }
+.foto-produto { cursor: pointer; display: inline-block; }
+.foto-produto img { width: 56px; height: 56px; object-fit: contain; }
+.foto-produto span { color: var(--color-text-dark); text-decoration: underline; white-space: nowrap; }
 
-.bg-primary, .btn-primary {
-  background-color: var(--color-primary) !important;
-  border-color: var(--color-primary) !important;
-}
 
-/* audio fixo no topo da página sandbox */
-audio {
-  position: fixed;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1000;
-  max-width: 90%;
-}
-
-/* fonte customizada */
-body {
-  font-family: "Slabo 13px", serif;
-  background-color: var(--color-bg-light);
-}
-
-.slabo-13px-regular {
-  font-family: "Slabo 13px", serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-/* icone de login */
-.icon-login {
-  width: 18px;  
-  height: 18px; 
-  object-fit: contain;
-}
-
-/* elementos visuais específicos */
-picture {
-  display: block;
-  width: 100%;            
-  max-width: 800px;        
-  margin: 1rem auto;
-  box-shadow: 0 4px 12px rgba(32, 52, 58, 0.1);
-  border-radius: 8px;
+.produto-img {
+  height: 180px;
+  flex-shrink: 0;
+  padding: 10px;
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
 }
 
-picture img {
+.produto-img img {
   display: block;
   width: 100%;
-  height: auto;
-}
-
-/* config das tabelas */
-
-.table-custom thead {
-  background-color: var(--color-primary);
-  color: var(--color-white);
-}
-
-.table-custom thead th {
-  background-color: var(--color-primary);
-  color: var(--color-text-dark); 
-  font-weight: 700;
-  border-bottom: none;
-}
-
-/* efeito de linhas alternadas usando a cor de fundo clara */
-.table-custom.table-striped > tbody > tr:nth-of-type(odd) > * {
-  background-color: var(--color-bg-light);
-}
-
-/* efeito Hover ao passar o mouse por cima */
-.table-custom.table-hover > tbody > tr:hover > * {
-  background-color: #e5eff1;
-}
-
-/* customização dos Badges com as cores do projeto */
-.badge-ativo {
-  background-color: var(--color-primary);
-  color: var(--color-text-dark);
-  font-weight: 600;
-}
-
-.badge-pendente {
-  background-color: #f39c12;
-  color: var(--color-white);
-}
-
-.badge-inativo {
-  background-color: #e74c3c;
-  color: var(--color-white);
+  height: 159px;
+  object-fit: contain;
 }

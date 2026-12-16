@@ -1,102 +1,56 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { api, inicio, salvarSessao } from '../api';
+import { Formulario } from './ui';
+
+const email = { name: 'email', label: 'E-mail', type: 'email' };
+const senha = { name: 'senha', label: 'Senha', type: 'password' };
+const codigo = { name: 'codigo', label: 'Código recebido por e-mail' };
+const telas = {
+  entrar: ['Entrar', [{ name: 'email', label: 'E-mail' }, senha]],
+  cadastro: ['Criar conta', [{ name: 'nome', label: 'Nome' }, email, { ...senha, label: 'Senha (mínimo 6)' }]],
+  confirmar: ['Confirmar e-mail', [email, codigo]],
+  esqueci: ['Recuperar senha', [email]],
+  redefinir: ['Nova senha', [email, codigo, { ...senha, label: 'Nova senha' }]],
+};
 
 export default function LoginForm() {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    nome: '',
-    email: '',
-    password: '',
-  });
+  const [tela, setTela] = useState('entrar');
+  const [endereco, setEndereco] = useState('');
+  const ir = (nova, para = endereco) => { setEndereco(para); setTela(nova); };
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const enviar = async (v) => {
+    if (tela === 'entrar') {
+      try {
+        const u = await api('/usuarios/login', 'POST', { login: v.email, senha: v.senha });
+        salvarSessao(u);
+        navigate(inicio(u));
+      } catch (e) {
+        if (!e.message.startsWith('Confirme')) throw e;
+        await api('/usuarios/codigo', 'POST', { email: v.email });
+        ir('confirmar', v.email);
+      }
+    } else if (tela === 'cadastro') {
+      if (v.senha.length < 6) throw new Error('A senha precisa de 6 caracteres.');
+      await api('/usuarios/save', 'POST', { ...v, login: v.email });
+      ir('confirmar', v.email);
+    } else if (tela === 'esqueci') {
+      await api('/usuarios/codigo', 'POST', v);
+      ir('redefinir', v.email);
+    } else {
+      await api(`/usuarios/${tela}`, 'POST', v);
+      ir('entrar', v.email);
+    }
   };
 
-  const handleReset = () => {
-    setFormData({ nome: '', email: '', password: '' });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    navigate('/dashboard');
-  };
-
+  const [titulo, campos] = telas[tela];
   return (
-    <div className="card shadow-sm border-0 w-100 mx-auto" style={{ maxWidth: '420px' }}>
-      <div className="card-body p-4">
-        <h1 className="h4 text-center fw-bold text-dark mb-4">Formulário de cadastro</h1>
-
-        <form onSubmit={handleSubmit}>
-          <div className="mb-3">
-            <label htmlFor="nome" className="form-label fw-bold">
-              Nome
-            </label>
-            <input
-              type="text"
-              className="form-control"
-              id="nome"
-              name="nome"
-              value={formData.nome}
-              onChange={handleChange}
-              required
-              placeholder="Digite seu nome"
-            />
-          </div>
-
-          <div className="mb-3">
-            <label htmlFor="email" className="form-label">
-              E-mail
-            </label>
-            <input
-              type="email"
-              className="form-control"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              placeholder="Digite seu email"
-            />
-          </div>
-
-          <div className="mb-4">
-            <label htmlFor="password" className="form-label">
-              Senha
-            </label>
-            <input
-              type="password"
-              className="form-control"
-              id="password"
-              name="password"
-              minLength={6}
-              maxLength={18}
-              value={formData.password}
-              onChange={handleChange}
-              required
-              placeholder="Digite sua senha"
-            />
-          </div>
-
-          <div className="row g-2">
-            <div className="col-8">
-              <button type="submit" className="btn btn-primary w-100 fw-semibold">
-                Enviar
-              </button>
-            </div>
-            <div className="col-4">
-              <button
-                type="button"
-                onClick={handleReset}
-                className="btn btn-outline-secondary w-100"
-              >
-                Limpar
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
+    <div className="w-100">
+      <Formulario key={tela} titulo={titulo} botao={titulo} campos={campos} onSalvar={enviar} inicial={endereco ? { email: endereco } : {}} />
+      {['entrar', 'cadastro', 'esqueci'].filter((t) => t !== tela).map((t) => (
+        <button key={t} className="btn btn-link" onClick={() => ir(t)}>{telas[t][0]}</button>
+      ))}
     </div>
   );
 }

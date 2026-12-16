@@ -17,7 +17,7 @@ export default function Paleta() {
 
         <div className="mt-4">
           <Link to="/" className="text-decoration-none fw-semibold text-primary">
-            &larr; Voltar para o Início
+            &larr; Voltar para o login
           </Link>
         </div>
       </div>
